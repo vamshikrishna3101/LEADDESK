@@ -1,0 +1,10 @@
+The Maven wrapper (mvnw/mvnw.cmd + .mvn/wrapper/) isn't included here since it needs a
+network fetch this sandbox can't make.
+
+Generate it once you have this locally (requires Maven installed once — you should already
+have it from the APIMeter build):
+
+    cd backend
+    mvn -N wrapper:wrapper -Dmaven=3.9.9
+
+After that, ./mvnw works standalone.

@@ -1,0 +1,19 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: leaddesk
+      POSTGRES_USER: leaddesk
+      POSTGRES_PASSWORD: leaddesk
+    ports:
+      - "5434:5432"
+    volumes:
+      - leaddesk_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U leaddesk"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  leaddesk_pg_data:
